@@ -346,21 +346,22 @@ ri_clpm <- function(
   # Submodel:
   mod@submodel <- "RI_CLPM"
   
-  # Add saturated (all observed variances/covariances free):
-  mod@baseline_saturated$saturated <- varcov(data,
+  # Add saturated (all observed variances/covariances free). The deprecation
+  # warning of 'groupvar' in '...' is already given by lvm() above:
+  mod@baseline_saturated$saturated <- muffle_groupvar_warning(varcov(data,
                                                type = "chol",
                                                lowertri = "full",
                                                vars = varsDF$column,
                                                ...,
-                                               baseline_saturated = FALSE)
+                                               baseline_saturated = FALSE))
 
   # Add baseline (independence: free observed variances and means, no covariances):
-  mod@baseline_saturated$baseline <- varcov(data,
+  mod@baseline_saturated$baseline <- muffle_groupvar_warning(varcov(data,
                                             type = "chol",
                                             lowertri = "diag",
                                             vars = varsDF$column,
                                             ...,
-                                            baseline_saturated = FALSE)
+                                            baseline_saturated = FALSE))
   
   # Return model:
   return(mod)

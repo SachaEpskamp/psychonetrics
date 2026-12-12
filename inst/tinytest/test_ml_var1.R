@@ -132,10 +132,10 @@ dat2 <- rbind(transform(dat, g = "A"),
                         id = id + 1000L))
 mod_2g <- suppressMessages(suppressWarnings(
   ml_gvar1(dat2, vars = paste0("V", 1:p), idvar = "id", beepvar = "beep",
-           groupvar = "g")))
+           groups = "g")))
 mod_2g_eq <- suppressMessages(suppressWarnings(
   ml_gvar1(dat2, vars = paste0("V", 1:p), idvar = "id", beepvar = "beep",
-           groupvar = "g", equal = "beta")))
+           groups = "g", equal = "beta")))
 np_free <- max(mod_2g@parameters$par)
 np_eq   <- max(mod_2g_eq@parameters$par)
 expect_true(np_eq < np_free)

@@ -33,7 +33,7 @@ dlvm1(data, vars, datatype = c("auto", "wide", "long"),
                    = "diag", sigma_epsilon_between = "diag",
                    lowertri_epsilon_between = "diag", nu, mu_eta,
                    identify = TRUE, identification = c("loadings",
-                   "variance"), latents, groups, groupvar, covs,
+                   "variance"), latents, groups, covs,
                    cors, means, nobs, corinput, start
                    = "version2", covtype = c("choose", "ML", "UB"),
                    missing = "auto", equal = "none",
@@ -53,7 +53,7 @@ dlvm1(data, vars, datatype = c("auto", "wide", "long"),
                    temporal_latent = c("raw","PDC"),
                    temporal_residual = c("raw","PDC"),
                    PDC = "full", PDC_epsilon = "zero",
-                   stationary_means = TRUE)
+                   stationary_means = TRUE, ...)
 
 dlvm(...)
 
@@ -175,10 +175,7 @@ Type of identification used. \code{"loadings"} to fix the first factor loadings 
 An optional character vector with names of the latent variables.
 }
   \item{groups}{
-Deprecated. Use \code{groupvar} instead. An optional string indicating the name of the group variable in \code{data}.
-}
-  \item{groupvar}{
-An optional string indicating the name of the group variable in \code{data}. Replaces the deprecated \code{groups} argument; if both are supplied, \code{groupvar} takes precedence with a warning.
+An optional string indicating the name of the group variable in \code{data}.
 }
   \item{covs}{
 A sample variance--covariance matrix, or a list/array of such matrices for multiple groups. Make sure the \code{covtype} argument is set correctly to the type of covariances used.
@@ -257,7 +254,7 @@ Optional alias for \code{between_latent}. If both \code{between} and \code{betwe
 \item{PDC_epsilon}{Only used when \code{temporal_residual = "PDC"}. Model matrix for the residual partial directed correlations (from = row, to = column): \code{"zero"} (default), \code{"diag"}, \code{"full"}, or a pattern matrix.}
 \item{stationary_means}{Logical. \code{TRUE} (default, and the behavior of all earlier versions) has item intercepts \code{nu} that are invariant across waves and latent means fixed to zero, so that the implied means are equal across waves. \code{FALSE} makes the item intercepts wave-specific (the \code{nu} matrix becomes \code{nVar} by \code{nTime}), which saturates the mean structure and adds \code{nVar * (nTime - 1)} parameters; the latent means stay fixed to zero. See the details below.}
 \item{\dots}{
-Arguments sent to \code{dlvm1}.
+Arguments sent to \code{dlvm1}. Not used in \code{dlvm1} itself.
 }
 }
 \details{

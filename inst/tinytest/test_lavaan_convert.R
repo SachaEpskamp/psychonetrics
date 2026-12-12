@@ -178,7 +178,7 @@ if (at_home()) {
   modA <- suppressMessages(runmodel(groupequal(lvm(HS, lambda = Lambda9,
     latent = "cov", residual = "cov", vars = paste0("x", 1:9),
     latents = c("visual", "textual", "speed"),
-    groupvar = "school", identification = "loadings"), "lambda")))
+    groups = "school", identification = "loadings"), "lambda")))
   lavA <- tolavaan(modA)
   expect_equal(modA@fitmeasures$df, 54)
   expect_equal(as.integer(fitMeasures(lavA, "df")), 54L)

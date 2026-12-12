@@ -19,7 +19,7 @@ The multi-level GGM (\code{ml_ggm}) is also implemented, using a different (node
 ml_varcov(data, clusters, vars,
           within  = c("cov", "chol", "prec", "ggm", "cor"),
           between = c("cov", "chol", "prec", "ggm", "cor"),
-          groups, groupvar,
+          groups,
           sigma_within = "full", lowertri_within = "full",
           omega_within = "full", delta_within = "diag",
           kappa_within = "full", rho_within = "full", SD_within = "full",
@@ -30,7 +30,7 @@ ml_varcov(data, clusters, vars,
           estimator = c("default", "ML", "FIML"),
           optimizer, storedata = FALSE,
           standardize = c("none", "z", "quantile"), sampleStats,
-          verbose = FALSE)
+          verbose = FALSE, ...)
 
 ml_ggm(...)
 
@@ -42,8 +42,7 @@ ml_corr(...)
   \item{vars}{Character vector of the variables to include. If missing, all columns except \code{clusters} and the grouping variable are used.}
   \item{within}{The parameterization of the within-cluster covariance matrix. One of \code{"cov"}, \code{"chol"}, \code{"prec"}, \code{"ggm"} or \code{"cor"}.}
   \item{between}{The parameterization of the between-cluster covariance matrix. One of \code{"cov"}, \code{"chol"}, \code{"prec"}, \code{"ggm"} or \code{"cor"}.}
-  \item{groups}{Deprecated alias for \code{groupvar}.}
-  \item{groupvar}{An optional string indicating the name of a variable for a multi-group analysis.}
+  \item{groups}{An optional string indicating the name of a variable for a multi-group analysis.}
   \item{sigma_within}{Only used when \code{within = "cov"}. Either \code{"full"}, \code{"diag"} or a matrix specifying the covariance structure of the within block (0 = fixed to 0, 1 = free, higher integers = equality constraints).}
   \item{lowertri_within}{Only used when \code{within = "chol"}. As \code{sigma_within}, for the lower-triangular Cholesky factor.}
   \item{omega_within}{Only used when \code{within = "ggm"}. As \code{sigma_within}, for the within partial-correlation network (only the off-diagonal is used).}
@@ -67,7 +66,7 @@ ml_corr(...)
   \item{standardize}{Optional grand standardization of the raw variables before estimation: \code{"none"}, \code{"z"} (z-scores) or \code{"quantile"}.}
   \item{sampleStats}{An optional sample statistics object. Mostly used internally.}
   \item{verbose}{Logical, should progress be printed to the console?}
-  \item{\dots}{Arguments passed to \code{ml_varcov} by \code{ml_ggm} and \code{ml_corr}.}
+  \item{\dots}{Arguments passed to \code{ml_varcov} by \code{ml_ggm} and \code{ml_corr}. Not used in \code{ml_varcov} itself.}
 }
 \details{
 For unit \eqn{j} in cluster \eqn{i} the observed response is decomposed into a within-cluster and a between-cluster component,

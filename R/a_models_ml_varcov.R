@@ -27,8 +27,7 @@ ml_varcov <- function(
   vars,
   within  = c("cov","chol","prec","ggm","cor"),
   between = c("cov","chol","prec","ggm","cor"),
-  groups,                                   # deprecated alias, mapped to groupvar
-  groupvar,                                 # grouping variable
+  groups,                                   # grouping variable
   # Within-cluster structure specifications:
   sigma_within = "full", lowertri_within = "full", omega_within = "full",
   delta_within = "diag", kappa_within = "full", rho_within = "full", SD_within = "full",
@@ -43,7 +42,8 @@ ml_varcov <- function(
   storedata = FALSE,
   standardize = c("none","z","quantile"),
   sampleStats,
-  verbose = FALSE
+  verbose = FALSE,
+  ... # Only used to catch the deprecated 'groupvar' argument, see resolve_groups()
 ){
   # Experimental flag (fires once per session, unconditional of verbose):
   experimentalWarning("ml_varcov multi-level variance-covariance / GGM model")
@@ -57,9 +57,8 @@ ml_varcov <- function(
   # CRAN check workaround:
   . <- NULL
 
-  # groups/groupvar: accept either; standardize to a single 'groups' column name:
-  if (missing(groups)) groups <- NULL
-  if (!missing(groupvar) && !is.null(groupvar)) groups <- groupvar
+  # Grouping variable (also catches the deprecated 'groupvar' argument):
+  groups <- resolve_groups(if (missing(groups)) NULL else groups, ..., caller = "ml_varcov()")
 
   # -----------------------------------------------------------------------
   # Data processing (always; the recursive baseline/saturated calls pass the
@@ -361,7 +360,7 @@ ml_varcov <- function(
 
     # Baseline (independence): diagonal within and between covariance blocks:
     model@baseline_saturated$baseline <- ml_varcov(
-      data = data, clusters = clusters, vars = vars, groupvar = groups,
+      data = data, clusters = clusters, vars = vars, groups = groups,
       within = "chol", lowertri_within = "diag",
       between = "chol", lowertri_between = "diag",
       equal = equal,
@@ -373,7 +372,7 @@ ml_varcov <- function(
     # parameterization; the derivatives/implied dispatch on the types). No
     # 'equal': the saturated reference is unconstrained per group:
     model@baseline_saturated$saturated <- ml_varcov(
-      data = data, clusters = clusters, vars = vars, groupvar = groups,
+      data = data, clusters = clusters, vars = vars, groups = groups,
       within = "chol", between = "chol",
       estimator = estimator,
       baseline_saturated = FALSE,

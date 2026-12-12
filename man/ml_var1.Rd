@@ -42,7 +42,7 @@ where full-information ML is not feasible. Their argument names
 \strong{This estimator is experimental} (a message is shown once per session).
 }
 \usage{
-ml_var1(data, idvar, vars, dayvar, beepvar, groups, groupvar,
+ml_var1(data, idvar, vars, dayvar, beepvar, groups,
         within_latent = c("cov", "chol", "prec", "ggm", "cor"),
         between_latent = c("cov", "chol", "prec", "ggm", "cor"),
         beta = "full",
@@ -59,7 +59,7 @@ ml_var1(data, idvar, vars, dayvar, beepvar, groups, groupvar,
         optimizer, storedata = FALSE,
         standardize = c("none", "z", "quantile"),
         sampleStats, verbose = FALSE, toeplitz = TRUE,
-        within, between)
+        within, between, ...)
 
 ml_gvar1(..., within_latent = "ggm", between_latent = "ggm")
 
@@ -87,10 +87,7 @@ Optional string indicating assessment day. Adding this argument makes sure that 
 Optional string indicating assessment beep per day. Adding this argument will cause non-consecutive beeps to be treated as missing (the corresponding lag pairs are dropped).
 }
   \item{groups}{
-Deprecated. Use \code{groupvar} instead. An optional string indicating the name of the group variable in \code{data}.
-}
-  \item{groupvar}{
-An optional string indicating the name of the group variable in \code{data} for multi-group analysis. Replaces the deprecated \code{groups} argument.
+An optional string indicating the name of the group variable in \code{data} for multi-group analysis.
 }
   \item{within_latent}{
 The type of within-person contemporaneous model to be used: \code{"cov"} (covariance, default), \code{"chol"} (Cholesky), \code{"prec"} (precision), \code{"ggm"} (Gaussian graphical model, giving the contemporaneous network \code{omega_zeta_within}), or \code{"cor"} (correlation).
@@ -174,7 +171,7 @@ Logical, should progress be printed to the console?
 Internal. If \code{TRUE} (default) the stationary Toeplitz VAR(1) within structure is imposed; \code{FALSE} selects the free-within (saturated) mode used internally to build the reference model. Not intended for direct use.
 }
 \item{\dots}{
-Arguments sent to \code{ml_var1} (used by \code{ml_gvar1}, \code{ml_var} and \code{ml_gvar}).
+Arguments sent to \code{ml_var1} (used by \code{ml_gvar1}, \code{ml_var} and \code{ml_gvar}). Not used in \code{ml_var1} itself.
 }
   \item{within}{
 Alias for \code{within_latent} (there are no latent variables in this model, so the shorter name is preferred).

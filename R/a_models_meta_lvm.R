@@ -7,8 +7,7 @@ meta_lvm <- function(
   data, # Raw data (use with studyvar to split by study)
   cors, # List of correlation matrices (treated as covariances with warning)
   studyvar, # Column name in data indicating study membership
-  groups, # deprecated, use groupvar instead
-  groupvar, # grouping variable (errors: multi-group not yet supported)
+  groups, # errors: multi-group not yet supported
   corinput, # defaults to FALSE for meta_lvm
 
   Vmats, # Optional list of V matrices for each group. Will be averaged.
@@ -80,7 +79,6 @@ meta_lvm <- function(
     nobs = if(missing(nobs)) NULL else nobs,
     corinput = if(missing(corinput)) NULL else corinput,
     groups = if(missing(groups)) NULL else groups,
-    groupvar = if(missing(groupvar)) NULL else groupvar,
     studyvar = if(missing(studyvar)) NULL else studyvar,
     vars = if(missing(vars)) NULL else vars,
     family = "meta_lvm", is_meta = TRUE,

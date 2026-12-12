@@ -9,7 +9,7 @@ Variance-covariance and GGM meta analysis
 Meta analysis of correlation matrices to fit a homogenous correlation matrix or Gaussian graphical model. Based on meta-analytic SEM (Jak and Cheung, 2019).
 }
 \usage{
-meta_varcov(cors, nobs, data, covs, studyvar, groups, groupvar,
+meta_varcov(cors, nobs, data, covs, studyvar, groups,
                    corinput, Vmats, Vmethod = c("individual", "pooled",
                    "OS_individual", "OS_pooled",
                    "metaSEM_individual", "metaSEM_weighted"), Vestimation
@@ -46,10 +46,7 @@ A list of covariance matrices. Alternative to \code{cors}; when supplied, \code{
 A string indicating the column name in \code{data} that identifies the study. Required when \code{data} is supplied.
 }
   \item{groups}{
-Deprecated. Use \code{groupvar} instead. Multi-group support is not yet included for meta-analytic models.
-}
-  \item{groupvar}{
-Not yet supported for meta-analytic models. Supplying this argument will produce an error.
+Not yet supported: multi-group support is not yet included for meta-analytic models. Supplying this argument will produce an error.
 }
   \item{corinput}{
 Logical. Defaults to \code{TRUE} when \code{cors} is used, \code{FALSE} when \code{covs} is used. Controls whether the input is treated as correlation matrices.

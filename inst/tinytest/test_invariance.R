@@ -87,3 +87,43 @@ if (at_home()) {
   nu_eta <- getmatrix(mod_eqvar, "nu_eta")
   expect_equal(length(unlist(nu_eta)), 6L)  # 3 latents x 2 groups
 }
+
+## ---- The grouping variable is 'groups'; 'groupvar' is deprecated ----
+mod_groups <- lvm(items, vars = paste0("Q", 1:7), lambda = lambda,
+                  groups = "agegroup", identification = "variance")
+
+# 'groupvar' still works, with a warning, and gives the same model:
+expect_warning(
+  mod_groupvar <- lvm(items, vars = paste0("Q", 1:7), lambda = lambda,
+                      groupvar = "agegroup", identification = "variance"),
+  "'groupvar' argument is deprecated"
+)
+expect_equal(mod_groupvar@parameters, mod_groups@parameters)
+expect_equal(mod_groupvar@sample@groups, mod_groups@sample@groups)
+
+# Also through a wrapper function:
+expect_warning(
+  ggm_groupvar <- ggm(items, vars = paste0("Q", 1:7), groupvar = "agegroup"),
+  "'groupvar' argument is deprecated"
+)
+expect_equal(nrow(ggm_groupvar@sample@groups), 2L)
+
+# 'groups' is used when both are supplied:
+items$othergroup <- rep(c("a", "b", "c"), length.out = nrow(items))
+expect_warning(
+  mod_both <- lvm(items, vars = paste0("Q", 1:7), lambda = lambda,
+                  groups = "agegroup", groupvar = "othergroup",
+                  identification = "variance"),
+  "'groups' is used"
+)
+expect_equal(mod_both@sample@groups, mod_groups@sample@groups)
+
+# 'groups' itself gives no warning:
+expect_silent(lvm(items, vars = paste0("Q", 1:7), lambda = lambda,
+                  groups = "agegroup", identification = "variance"))
+
+# Misspelled arguments are still an error:
+expect_error(lvm(items, vars = paste0("Q", 1:7), lambda = lambda,
+                 grups = "agegroup"), "Unused argument")
+expect_error(ggm(items, vars = paste0("Q", 1:7), grups = "agegroup"),
+             "Unused argument")

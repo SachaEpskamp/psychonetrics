@@ -17,7 +17,7 @@ varcov(data, type = c("cov", "chol", "prec", "ggm", "cor"),
                    sigma = "full", kappa = "full", omega = "full",
                    lowertri = "full", delta = "diag", rho = "full", SD =
                    "full", mu, tau, vars, ordered = character(0), groups,
-                   groupvar, covs, cors, means, nobs, missing = "auto", equal =
+                   covs, cors, means, nobs, missing = "auto", equal =
                    "none", baseline_saturated = TRUE, estimator =
                    "default", likelihood = c("normal", "wishart"),
                    fixed_x = character(0),
@@ -27,7 +27,7 @@ varcov(data, type = c("cov", "chol", "prec", "ggm", "cor"),
                    c("none", "z", "quantile"), fullFIML = FALSE,
                    bootstrap = FALSE, boot_sub, boot_resample,
                    penalty_lambda = NA, penalty_alpha = 1,
-                   penalize_matrices, sampling_weights)
+                   penalize_matrices, sampling_weights, \dots)
 cholesky(\dots)
 precision(\dots)
 prec(\dots)
@@ -73,10 +73,7 @@ Optional list encoding the thresholds per variable.
 An optional character vector encoding the variables used in the analysis. Must equal names of the dataset in \code{data}.
 }
   \item{groups}{
-Deprecated. Use \code{groupvar} instead. An optional string indicating the name of the group variable in \code{data}.
-}
-  \item{groupvar}{
-An optional string indicating the name of the group variable in \code{data}. Replaces the deprecated \code{groups} argument; if both are supplied, \code{groupvar} takes precedence with a warning.
+An optional string indicating the name of the group variable in \code{data}.
 }
   \item{covs}{
 A sample variance--covariance matrix, or a list/array of such matrices for multiple groups. Make sure \code{covtype} argument is set correctly to the type of covariances used.
@@ -157,7 +154,7 @@ Logical, should the bootstrap be with replacement (\code{TRUE}) or without repla
 \item{penalty_alpha}{Elastic net mixing parameter: 1 = LASSO (default), 0 = ridge.}
 \item{penalize_matrices}{Character vector of matrix names to penalize. If missing, defaults are selected based on the model type.}
 \item{\dots}{
-Arguments sent to \code{varcov}
+Arguments sent to \code{varcov}. Not used in \code{varcov} itself.
 }
 }
 \details{

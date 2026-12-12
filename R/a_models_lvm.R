@@ -35,8 +35,7 @@ lvm <- function(
   vars, # character indicating the variables Extracted if missing from data - group variable
   ordered = character(0), # character indicating the variables that are ordinal
   latents, # Name of latent varianles
-  groups, # deprecated, use groupvar instead
-  groupvar, # grouping variable (character column name or vector of group names)
+  groups, # grouping variable (character column name or vector of group names)
   covs, # alternative covs (array nvar * nvar * ngroup)
   cors, # alternative cors (treated as covs with warning in lvm)
   means, # alternative means (matrix nvar * ngroup)
@@ -71,7 +70,8 @@ lvm <- function(
   rho_epsilon = "zero", # Residual correlations
   SD_epsilon = "diag",  # Residual standard deviations (diagonal)
   # Placed at the very end of the signature for positional backward compatibility:
-  sampling_weights # Optional single column name in 'data' giving SAMPLING weights (pseudo-ML). Fits with weighted moments + robust (MLR) SEs and scaled test, matching lavaan sampling.weights=. Complete-data continuous input only.
+  sampling_weights, # Optional single column name in 'data' giving SAMPLING weights (pseudo-ML). Fits with weighted moments + robust (MLR) SEs and scaled test, matching lavaan sampling.weights=. Complete-data continuous input only.
+  ... # Only used to catch the deprecated 'groupvar' argument, see resolve_groups()
 ){
   # Standardize input arguments:
   si <- standardize_input(
@@ -80,8 +80,7 @@ lvm <- function(
     cors = if(missing(cors)) NULL else cors,
     nobs = if(missing(nobs)) NULL else nobs,
     corinput = if(missing(corinput)) NULL else corinput,
-    groups = if(missing(groups)) NULL else groups,
-    groupvar = if(missing(groupvar)) NULL else groupvar,
+    groups = resolve_groups(if(missing(groups)) NULL else groups, ..., caller = "lvm()"),
     family = "lvm", caller = "lvm()", estimator = estimator
   )
   # Only overwrite when standardize_input actually resolved a value,

@@ -197,7 +197,7 @@ if (at_home()){
 ## ---- Multiple groups: equal = "mu" equates the means per wave ----
 s2 <- sim_panel(seed = 2, shifts = c(0, 0.5, 1))
 dgrp <- rbind(cbind(s$data, group = "A"), cbind(s2$data, group = "B"))
-g_free <- suppressWarnings(panelgvar(dgrp, vars = s$design, groupvar = "group",
+g_free <- suppressWarnings(panelgvar(dgrp, vars = s$design, groups = "group",
                                      stationary_means = FALSE, equal = "mu"))
 mu_g <- g_free@parameters[g_free@parameters$matrix == "mu", ]
 expect_equal(nrow(mu_g), 2 * m * nT)

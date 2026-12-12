@@ -25,7 +25,7 @@ panelvar(data, vars, within_latent = c("cov", "chol", "prec",
                    delta_zeta_between = "diag", kappa_zeta_between =
                    "full", sigma_zeta_between = "full",
                    lowertri_zeta_between = "full", mu, groups,
-                   groupvar, covs, cors, means, nobs, corinput, start
+                   covs, cors, means, nobs, corinput, start
                    = "version2", covtype = c("choose", "ML", "UB"),
                    missing = "auto", equal = "none",
                    baseline_saturated = TRUE, estimator = "ML",
@@ -39,7 +39,7 @@ panelvar(data, vars, within_latent = c("cov", "chol", "prec",
                    rho_zeta_within = "full", SD_zeta_within = "diag",
                    rho_zeta_between = "full", SD_zeta_between = "diag",
                    temporal = c("raw","PDC"), PDC = "full",
-                   stationary_means = TRUE)
+                   stationary_means = TRUE, ...)
 
 panelgvar(data, vars, within_latent = c("ggm","chol","cov","prec","cor"),
           between_latent = c("ggm","chol","cov","prec","cor"), ...)
@@ -107,10 +107,7 @@ Only used when \code{between_latent = "chol"}. Can be \code{"full"}, \code{"diag
 Optional vector encoding the observed stationary means. Set elements to 0 to indicate fixed to zero constrains, 1 to indicate free means, and higher integers to indicate equality constraints. For multiple groups, this argument can be a list or array with each element/column encoding such a vector. When \code{stationary_means = FALSE} this is instead a \code{nVar} by \code{nTime} matrix (variables in the rows, waves in the columns), or an array/list of such matrices for multiple groups; elements at variable--wave combinations that are not in the \code{vars} design matrix are always fixed to zero.
 }
   \item{groups}{
-Deprecated. Use \code{groupvar} instead. An optional string indicating the name of the group variable in \code{data}.
-}
-  \item{groupvar}{
-An optional string indicating the name of the group variable in \code{data}. Replaces the deprecated \code{groups} argument; if both are supplied, \code{groupvar} takes precedence with a warning.
+An optional string indicating the name of the group variable in \code{data}.
 }
   \item{covs}{
 A sample variance--covariance matrix, or a list/array of such matrices for multiple groups. Make sure the \code{covtype} argument is set correctly to the type of covariances used.
@@ -182,7 +179,7 @@ Preferred name for \code{between_latent} (there are no latent variables in panel
 \item{PDC}{Only used when \code{temporal = "PDC"}. Model matrix for the partial directed correlations (from = row, to = column): \code{"full"}, \code{"zero"}, \code{"diag"}, or a pattern matrix with 0s indicating elements fixed to zero, 1s indicating free elements, and higher integers indicating equality constraints.}
 \item{stationary_means}{Logical. \code{TRUE} (default, and the behavior of all earlier versions) models a single stationary mean per variable, constrained equal across waves. \code{FALSE} models a separate mean for every variable at every wave (the \code{mu} matrix becomes \code{nVar} by \code{nTime}), which saturates the mean structure and adds \code{nVar * (nTime - 1)} parameters. See the details below.}
 \item{\dots}{
-Arguments sent to \code{panelvar}.
+Arguments sent to \code{panelvar}. Not used in \code{panelvar} itself.
 }
 }
 \details{

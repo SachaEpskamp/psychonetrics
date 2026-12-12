@@ -700,18 +700,18 @@ if (at_home()){
   # multiple groups with equality constraints, and missing data:
   dat$group <- rep(c("a", "b"), each = 200)
   fit_conf <- runmodel(cvm(dat, lambda = lambda, weights = weights, beta = beta, sigma_zeta = sigma_zeta,
-                           latents = latents, vars = nm, groupvar = "group"))
+                           latents = latents, vars = nm, groups = "group"))
   fit_weak <- runmodel(cvm(dat, lambda = lambda, weights = weights, beta = beta, sigma_zeta = sigma_zeta,
-                           latents = latents, vars = nm, groupvar = "group", equal = c("lambda", "weights")))
+                           latents = latents, vars = nm, groups = "group", equal = c("lambda", "weights")))
   fit_strong <- runmodel(cvm(dat, lambda = lambda, weights = weights, beta = beta, sigma_zeta = sigma_zeta,
-                             latents = latents, vars = nm, groupvar = "group", equal = c("lambda", "weights", "nu")))
+                             latents = latents, vars = nm, groups = "group", equal = c("lambda", "weights", "nu")))
   expect_equal(fit_conf@fitmeasures$df, 104)
   expect_equal(fit_weak@fitmeasures$df, 113)
   expect_equal(fit_strong@fitmeasures$df, 124)
   expect_true(fit_weak@fitmeasures$chisq >= fit_conf@fitmeasures$chisq - 1e-4)
   expect_true(fit_strong@fitmeasures$chisq >= fit_weak@fitmeasures$chisq - 1e-4)
   fit_weakR <- runmodel(usecpp(cvm(dat, lambda = lambda, weights = weights, beta = beta, sigma_zeta = sigma_zeta,
-                                   latents = latents, vars = nm, groupvar = "group", equal = c("lambda", "weights")), FALSE))
+                                   latents = latents, vars = nm, groups = "group", equal = c("lambda", "weights")), FALSE))
   expect_true(max(abs(fit_weak@parameters$est - fit_weakR@parameters$est)) < 1e-6)
 
   dat_mis <- dat[, nm]

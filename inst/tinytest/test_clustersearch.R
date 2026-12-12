@@ -231,7 +231,7 @@ if (at_home()){
 
   # Multiple groups
   dat$group <- rep(c("a", "b"), each = 200)
-  res_g <- quiet(clustersearch(dat, groupvar = "group", cluster = "latent", verbose = FALSE))
+  res_g <- quiet(clustersearch(dat, groups = "group", cluster = "latent", verbose = FALSE))
   expect_equal(res_g$vars, vars)
   expect_equal(nrow(res_g$model@sample@groups), 2)
   expect_equal(unname(asSets(res_g$partitions[["2"]])), truth)

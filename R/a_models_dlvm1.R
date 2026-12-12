@@ -69,8 +69,7 @@ dlvm1 <- function(
   latents,
   
   # The rest:
-  groups, # deprecated, use groupvar instead
-  groupvar, # grouping variable (character column name or vector of group names)
+  groups, # grouping variable (character column name or vector of group names)
   covs, # alternative covs (array nvar * nvar * ngroup)
   cors, # alternative cors (treated as covs with warning in dlvm1)
   means, # alternative means (matrix nvar * ngroup)
@@ -125,7 +124,8 @@ dlvm1 <- function(
   # across waves; FALSE gives wave-specific item intercepts (trend-stationary;
   # saturated mean structure). The latent means (mu_eta) are fixed to zero for
   # identification in both cases:
-  stationary_means = TRUE
+  stationary_means = TRUE,
+  ... # Only used to catch the deprecated 'groupvar' argument, see resolve_groups()
 ){
 
 
@@ -157,8 +157,7 @@ dlvm1 <- function(
     cors = if(missing(cors)) NULL else cors,
     nobs = if(missing(nobs)) NULL else nobs,
     corinput = if(missing(corinput)) NULL else corinput,
-    groups = if(.groups_missing) NULL else groups,
-    groupvar = if(missing(groupvar)) NULL else groupvar,
+    groups = resolve_groups(if(.groups_missing) NULL else groups, ..., caller = "dlvm1()"),
     family = "dlvm1", caller = "dlvm1()", estimator = estimator
   )
   # Only overwrite when standardize_input actually resolved a value,

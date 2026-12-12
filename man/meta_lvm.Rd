@@ -7,7 +7,7 @@ Meta-analytic latent variable model
 Single-stage meta-analytic latent variable model (LVM) for covariance or correlation matrices. Combines a latent variable model (CFA/SEM) for the mean structure with a random-effects model for between-study heterogeneity. Based on the MAGNA framework (Epskamp, Isvoranu, & Cheung, 2022).
 }
 \usage{
-meta_lvm(covs, nobs, data, cors, studyvar, groups, groupvar,
+meta_lvm(covs, nobs, data, cors, studyvar, groups,
                    corinput, Vmats, Vmethod = c("individual", "pooled",
                    "metaSEM_individual", "metaSEM_weighted"), Vestimation
                    = c("averaged", "per_study"),
@@ -55,10 +55,7 @@ A list of correlation matrices. When supplied, the matrices are treated as covar
 A string indicating the column name in \code{data} that identifies the study. Required when \code{data} is supplied.
 }
   \item{groups}{
-Deprecated. Use \code{groupvar} instead. Multi-group support is not yet included for meta-analytic models.
-}
-  \item{groupvar}{
-Not yet supported for meta-analytic models. Supplying this argument will produce an error.
+Not yet supported: multi-group support is not yet included for meta-analytic models. Supplying this argument will produce an error.
 }
   \item{corinput}{
 Logical. Defaults to \code{FALSE}. Controls whether the input is treated as correlation matrices.

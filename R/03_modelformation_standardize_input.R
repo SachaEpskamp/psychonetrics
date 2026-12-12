@@ -1,3 +1,48 @@
+# The grouping variable is supplied with the 'groups' argument in all model
+# families. Versions 0.14.24 to 0.17.8 used 'groupvar' for this in several
+# families. That name is no longer a formal argument of the model functions, but
+# is still accepted through their '...' with a deprecation warning. This helper
+# is called with the 'groups' argument (NULL if missing) and the '...' of the
+# model function, and returns the grouping variable to use (NULL if none). Any
+# argument in '...' other than 'groupvar' is an error, so that misspelled
+# arguments are not silently ignored.
+resolve_groups <- function(groups = NULL, ..., caller = "model()"){
+  dots <- list(...)
+  if (length(dots) == 0) return(groups)
+
+  dotnames <- names(dots)
+  if (is.null(dotnames)) dotnames <- rep("", length(dots))
+
+  unused <- dotnames != "groupvar"
+  if (any(unused)){
+    labels <- ifelse(nzchar(dotnames[unused]), paste0("'", dotnames[unused], "'"), "(unnamed)")
+    stop("Unused argument", if (sum(unused) > 1) "s" else "", " in ", caller, ": ",
+         paste(labels, collapse = ", "), call. = FALSE)
+  }
+  if (length(dots) > 1){
+    stop("'groupvar' is supplied more than once in ", caller, ".", call. = FALSE)
+  }
+
+  # The warnings have their own class, see muffle_groupvar_warning():
+  if (!is.null(groups)){
+    warning(warningCondition(paste0("Both 'groups' and the deprecated 'groupvar' argument were supplied in ", caller,
+                                    ". 'groups' is used and 'groupvar' is ignored."),
+                             class = "groupvarDeprecated", call = NULL))
+    return(groups)
+  }
+
+  warning(warningCondition("The 'groupvar' argument is deprecated. Please use 'groups' instead.",
+                           class = "groupvarDeprecated", call = NULL))
+  dots[["groupvar"]]
+}
+
+# Evaluates expr without the deprecation warning of resolve_groups(). Used by
+# functions that send their '...' to more than one model function, so that the
+# warning is only given once:
+muffle_groupvar_warning <- function(expr){
+  withCallingHandlers(expr, groupvarDeprecated = function(w) invokeRestart("muffleWarning"))
+}
+
 # Shared helper to standardize input arguments across model families.
 # Called early in each constructor with NULL-converted arguments.
 standardize_input <- function(
@@ -7,7 +52,6 @@ standardize_input <- function(
   nobs = NULL,
   corinput = NULL,
   groups = NULL,
-  groupvar = NULL,
   studyvar = NULL,
   vars = NULL,
   family = "varcov",
@@ -16,18 +60,7 @@ standardize_input <- function(
   caller = "model()"
 ){
 
-  # --- 1. groupvar / groups resolution ---
-  if (!is.null(groupvar) && !is.null(groups)){
-    warning("Both 'groupvar' and 'groups' were supplied. 'groupvar' takes precedence. ",
-            "'groups' is deprecated; please use 'groupvar' instead.",
-            call. = FALSE)
-    groups <- groupvar
-  } else if (!is.null(groupvar)){
-    groups <- groupvar
-  }
-  # If only groups is supplied, keep it as-is (backward compat, no warning)
-
-  # Meta families do not support multi-group:
+  # --- 1. Meta families do not support multi-group ---
   if (is_meta && !is.null(groups)){
     stop("Multi-group support is not yet included for meta-analytic models (",
          caller, ").", call. = FALSE)

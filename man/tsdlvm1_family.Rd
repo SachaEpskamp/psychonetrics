@@ -19,7 +19,7 @@ tsdlvm1(data, lambda, contemporaneous = c("cov", "chol",
                    sigma_epsilon = "diag", lowertri_epsilon = "diag", nu,
                    mu_eta, identify = TRUE, identification =
                    c("loadings", "variance"), latents, beepvar, dayvar,
-                   idvar, vars, groups, groupvar, covs, cors,
+                   idvar, vars, groups, covs, cors,
                    means, nobs, corinput, missing =
                    "auto", equal = "none", baseline_saturated = TRUE,
                    estimator = "ML", optimizer, storedata = FALSE,
@@ -30,7 +30,7 @@ tsdlvm1(data, lambda, contemporaneous = c("cov", "chol",
                    penalty_alpha = 1, penalize_matrices,
                    rho_zeta = "full", SD_zeta = "diag",
                    rho_epsilon = "zero", SD_epsilon = "diag",
-                   temporal = c("raw","PDC"), PDC = "full")
+                   temporal = c("raw","PDC"), PDC = "full", ...)
 
 
 tsdlvm(...)
@@ -112,10 +112,7 @@ Optional string indicating the subject ID
 An optional character vector encoding the variables used in the analysis. Must equal names of the dataset in \code{data}.
 }
   \item{groups}{
-Deprecated. Use \code{groupvar} instead. An optional string indicating the name of the group variable in \code{data}.
-}
-  \item{groupvar}{
-An optional string indicating the name of the group variable in \code{data}. Replaces the deprecated \code{groups} argument; if both are supplied, \code{groupvar} takes precedence with a warning.
+An optional string indicating the name of the group variable in \code{data}.
 }
   \item{covs}{
 A sample variance--covariance matrix, or a list/array of such matrices for multiple groups. Make sure \code{covtype} argument is set correctly to the type of covariances used.
@@ -192,7 +189,7 @@ Only used when \code{residual = "cor"}. Either \code{"full"} or \code{"diag"}, o
 \item{temporal}{Parameterization of the temporal effects: \code{"raw"} (default) models \code{beta} directly; \code{"PDC"} models the partial directed correlations directly, with the \code{PDC} matrix encoding from = row and to = column (the transposed orientation relative to \code{beta}, matching \code{getmatrix(..., "PDC")}). A (pattern-constrained) PDC model is fit-equivalent to the corresponding raw model, but standard errors, confidence intervals, equality constraints and modification indices then apply directly on the PDC scale.}
 \item{PDC}{Only used when \code{temporal = "PDC"}. Model matrix for the partial directed correlations (from = row, to = column): \code{"full"}, \code{"zero"}, \code{"diag"}, or a pattern matrix with 0s indicating elements fixed to zero, 1s indicating free elements, and higher integers indicating equality constraints.}
 \item{\dots}{
-Arguments sent to \code{tsdlvm1}
+Arguments sent to \code{tsdlvm1}. Not used in \code{tsdlvm1} itself.
 }
 }
 \value{

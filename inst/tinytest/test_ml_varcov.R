@@ -138,7 +138,7 @@ expect_true(abs(fS - fF) < 1e-10)
 
 dat2g <- rbind(cbind(dat, g = "A"), cbind(dat, g = "B"))  # reused cluster labels
 mod2g <- ml_ggm(dat2g, vars = paste0("V", 1:p), clusters = "cluster",
-                groupvar = "g", estimator = "FIML", baseline_saturated = FALSE)
+                groups = "g", estimator = "FIML", baseline_saturated = FALSE)
 expect_equal(nrow(mod2g@sample@groups), 2L)
 expect_equal(mod2g@sample@groups$nobs, c(J, J))  # J clusters per group, not shared
 

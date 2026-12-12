@@ -22,7 +22,7 @@ cvm(data, lambda, weights, latent = c("cov", "ggm"),
                    SD_c = "full", beta = "zero", nu, nu_eta,
                    identify = TRUE, identification = c("loadings",
                    "variance"), bad_marker_crit = 1, sumscores = FALSE,
-                   vars, latents, groups, groupvar, covs,
+                   vars, latents, groups, covs,
                    means, nobs, missing = "auto", equal = "none",
                    baseline_saturated = TRUE, estimator = "default",
                    optimizer, storedata = FALSE, WLS.W, covtype =
@@ -30,7 +30,7 @@ cvm(data, lambda, weights, latent = c("cov", "ggm"),
                    "quantile"), sampleStats, verbose = FALSE,
                    bootstrap = FALSE, boot_sub, boot_resample,
                    penalty_lambda = NA, penalty_alpha = 1,
-                   penalize_matrices)
+                   penalize_matrices, \dots)
 
 cnm(\dots)
 }
@@ -132,9 +132,6 @@ An optional character vector encoding the variables used in the analysis. Must e
 An optional character vector with names of the constructs (latent variables and composites).
 }
   \item{groups}{
-Deprecated. Use \code{groupvar} instead. An optional string indicating the name of the group variable in \code{data}.
-}
-  \item{groupvar}{
 An optional string indicating the name of the group variable in \code{data}.
 }
   \item{covs}{
@@ -198,7 +195,7 @@ Elastic net mixing parameter: 1 = LASSO (default), 0 = ridge.
 Character vector of matrix names to penalize. If missing, the network structures in the model are penalized (\code{omega_c} or \code{kappa_c}, \code{omega_epsilon} or \code{kappa_epsilon}, and \code{omega_zeta}); the weights are never penalized by default. See Details.
 }
   \item{\dots}{
-Arguments sent to \code{cvm}. In \code{cnm()}, \code{latent} defaults to \code{"ggm"} and \code{composite} cannot be set.
+Arguments sent to \code{cvm}. In \code{cnm()}, \code{latent} defaults to \code{"ggm"} and \code{composite} cannot be set. Not used in \code{cvm()} itself.
 }
 }
 \details{

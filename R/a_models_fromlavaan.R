@@ -231,7 +231,7 @@ fromlavaan <- function(x,
       dat <- do.call(rbind, lapply(1:nG, function(g)
         data.frame(as.data.frame(dat[[g]]), .group = glabels[g],
                    stringsAsFactors = FALSE, check.names = FALSE)))
-      args$groupvar <- ".group"
+      args$groups <- ".group"
     } else {
       dat <- as.data.frame(dat)
     }

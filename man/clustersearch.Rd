@@ -47,7 +47,7 @@ The number of cores to use. With more than one core, the candidate models of a s
 Logical, should progress be printed to the console?
 }
   \item{\dots}{
-For \code{clustersearch}: arguments sent to \code{\link{cvm}} or \code{\link{lvm}} on the data (\code{groupvar}, \code{covs}, \code{means}, \code{nobs}, \code{missing}, \code{covtype}, \code{standardize}, \code{storedata}), the estimator (\code{estimator}, which can be \code{"ML"} or \code{"FIML"}), the optimizer (\code{optimizer}), the identification (\code{identification}) and equality constraints across groups (\code{equal}). In a search for composites also \code{bad_marker_crit} and \code{sumscores}. For the \code{print} and \code{plot} methods: not used.
+For \code{clustersearch}: arguments sent to \code{\link{cvm}} or \code{\link{lvm}} on the data (\code{groups}, \code{covs}, \code{means}, \code{nobs}, \code{missing}, \code{covtype}, \code{standardize}, \code{storedata}), the estimator (\code{estimator}, which can be \code{"ML"} or \code{"FIML"}), the optimizer (\code{optimizer}), the identification (\code{identification}) and equality constraints across groups (\code{equal}). In a search for composites also \code{bad_marker_crit} and \code{sumscores}. For the \code{print} and \code{plot} methods: not used.
 }
   \item{x}{
 The result of \code{clustersearch}.

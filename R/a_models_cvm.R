@@ -419,8 +419,7 @@ cvm <- function(
   # Rest:
   vars, # character indicating the variables Extracted if missing from data - group variable
   latents, # Name of the constructs (latent variables and composites)
-  groups, # deprecated, use groupvar instead
-  groupvar, # grouping variable (character column name or vector of group names)
+  groups, # grouping variable (character column name or vector of group names)
   covs, # alternative covs (array nvar * nvar * ngroup)
   means, # alternative means (matrix nvar * ngroup)
   nobs, # Alternative if data is missing (length ngroup)
@@ -441,7 +440,8 @@ cvm <- function(
   # Penalized ML arguments (estimator = "PML" / "PFIML"):
   penalty_lambda = NA,  # Penalty strength (NA = auto-select via EBIC grid search)
   penalty_alpha = 1,   # Elastic net mixing: 1 = LASSO, 0 = ridge
-  penalize_matrices  # Character vector of matrix names to penalize. Default: defaultPenalizeMatrices()
+  penalize_matrices,  # Character vector of matrix names to penalize. Default: defaultPenalizeMatrices()
+  ... # Only used to catch the deprecated 'groupvar' argument, see resolve_groups()
 ){
   # Experimental-feature note, gated at the shared cutoff (silent from 0.19);
   # fires once per session, unconditional of verbose (cnm() calls cvm()):
@@ -454,8 +454,7 @@ cvm <- function(
     cors = NULL,
     nobs = if(missing(nobs)) NULL else nobs,
     corinput = NULL,
-    groups = if(missing(groups)) NULL else groups,
-    groupvar = if(missing(groupvar)) NULL else groupvar,
+    groups = resolve_groups(if(missing(groups)) NULL else groups, ..., caller = "cvm()"),
     family = "cvm", caller = "cvm()", estimator = estimator
   )
   if (!is.null(si$data)) data <- si$data

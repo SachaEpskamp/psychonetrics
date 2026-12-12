@@ -45,8 +45,7 @@ ml_var1 <- function(
   vars,
   dayvar,
   beepvar,
-  groups,                                 # deprecated alias, mapped to groupvar
-  groupvar,                               # grouping variable
+  groups,                                 # grouping variable
   within_latent  = c("cov","chol","prec","ggm","cor"),
   between_latent = c("cov","chol","prec","ggm","cor"),
   beta = "full",
@@ -67,7 +66,8 @@ ml_var1 <- function(
   verbose = FALSE,
   toeplitz = TRUE,                        # INTERNAL: FALSE = free-within saturated mode
   within,                                 # alias for within_latent (no latents here)
-  between                                 # alias for between_latent (no latents here)
+  between,                                # alias for between_latent (no latents here)
+  ... # Only used to catch the deprecated 'groupvar' argument, see resolve_groups()
 ){
   # Experimental flag (fires once per session, unconditional of verbose):
   experimentalWarning("ml_var1 multi-level VAR pseudo-ML estimator")
@@ -97,9 +97,8 @@ ml_var1 <- function(
   # CRAN check workarounds:
   . <- NULL
 
-  # groups/groupvar: accept either; standardize to a single 'groups' column name:
-  if (missing(groups)) groups <- NULL
-  if (!missing(groupvar) && !is.null(groupvar)) groups <- groupvar
+  # Grouping variable (also catches the deprecated 'groupvar' argument):
+  groups <- resolve_groups(if (missing(groups)) NULL else groups, ..., caller = "ml_var1()")
 
   # -----------------------------------------------------------------------
   # Estimator resolution. "auto" chooses "FIML" for short (panel-like) series
@@ -185,7 +184,7 @@ ml_var1 <- function(
       datatype = "long",
       idvar = idvar,
       beepvar = ".occasion_ml_var1",
-      groupvar = groups,
+      groups = groups,
       within_latent = within_latent,
       between_latent = between_latent,
       beta = beta,

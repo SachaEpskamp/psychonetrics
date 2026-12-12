@@ -58,7 +58,13 @@ clustersearch <- function(
   if (length(dots) > 0 && (is.null(names(dots)) || any(names(dots) == ""))){
     stop("All arguments in '...' must be named.")
   }
-  dataArgNames <- c("groupvar", "groups", "covs", "means", "nobs", "missing", "covtype",
+  # The deprecated 'groupvar' argument is renamed to 'groups' (with a warning):
+  if ("groupvar" %in% names(dots)){
+    groups_arg <- resolve_groups(dots[["groups"]], groupvar = dots[["groupvar"]], caller = "clustersearch()")
+    dots <- dots[!names(dots) %in% c("groupvar", "groups")]
+    dots$groups <- groups_arg
+  }
+  dataArgNames <- c("groups", "covs", "means", "nobs", "missing", "covtype",
                     "standardize", "storedata", "estimator")
   modelArgNames <- c("optimizer", "identification", "equal")
   if (cluster == "composite") modelArgNames <- c(modelArgNames, "bad_marker_crit", "sumscores")
@@ -91,9 +97,7 @@ clustersearch <- function(
     if (missing(vars)){
       if (is.null(colnames(data))) stop("'data' must have column names.")
       vars <- colnames(data)
-      for (arg in c("groupvar", "groups")){
-        if (is.character(dots[[arg]]) && length(dots[[arg]]) == 1) vars <- setdiff(vars, dots[[arg]])
-      }
+      if (is.character(dots$groups) && length(dots$groups) == 1) vars <- setdiff(vars, dots$groups)
     }
   } else {
     if (is.null(dots$covs)) stop("Either 'data' or 'covs' (with 'nobs') must be supplied.")

@@ -14,8 +14,7 @@ varcov <- function(
   tau,
   vars, # character indicating the variables Extracted if missing from data - group variable
   ordered = character(0), # character indicating the variables that are ordinal
-  groups, # deprecated, use groupvar instead
-  groupvar, # grouping variable (character column name or vector of group names)
+  groups, # grouping variable (character column name or vector of group names)
   covs, # alternative covs (array nvar * nvar * ngroup)
   cors, # alternative cors (treated as covs with corinput=TRUE for varcov)
   means, # alternative means (matrix nvar * ngroup)
@@ -44,7 +43,8 @@ varcov <- function(
   penalty_alpha = 1,   # Elastic net mixing: 1 = LASSO, 0 = ridge
   penalize_matrices,  # Character vector of matrix names to penalize. Default: defaultPenalizeMatrices()
   # Placed at the very end of the signature for positional backward compatibility:
-  sampling_weights # Optional single column name in 'data' giving SAMPLING weights (pseudo-ML). When supplied, moments are weighted and the model is fit with robust (MLR) sandwich SEs + Yuan-Bentler scaled test, matching lavaan sampling.weights=. Complete-data continuous input only.
+  sampling_weights, # Optional single column name in 'data' giving SAMPLING weights (pseudo-ML). When supplied, moments are weighted and the model is fit with robust (MLR) sandwich SEs + Yuan-Bentler scaled test, matching lavaan sampling.weights=. Complete-data continuous input only.
+  ... # Only used to catch the deprecated 'groupvar' argument, see resolve_groups()
 ){
   # Standardize input arguments:
   si <- standardize_input(
@@ -53,8 +53,7 @@ varcov <- function(
     cors = if(missing(cors)) NULL else cors,
     nobs = if(missing(nobs)) NULL else nobs,
     corinput = if(missing(corinput)) NULL else corinput,
-    groups = if(missing(groups)) NULL else groups,
-    groupvar = if(missing(groupvar)) NULL else groupvar,
+    groups = resolve_groups(if(missing(groups)) NULL else groups, ..., caller = "varcov()"),
     family = "varcov", caller = "varcov()", estimator = estimator
   )
   # Only overwrite when standardize_input actually resolved a value,

@@ -22,7 +22,7 @@ lvm(data, lambda, latent = c("cov", "chol", "prec",
                    delta_epsilon = "diag", beta = "zero", nu, nu_eta, tau,
                    identify = TRUE, identification = c("loadings",
                    "variance"), vars, ordered = character(0), latents,
-                   groups, groupvar, covs, cors, means, nobs,
+                   groups, covs, cors, means, nobs,
                    missing = "auto", equal = "none",
                    baseline_saturated = TRUE, estimator = "default",
                    likelihood = c("normal", "wishart"),
@@ -36,7 +36,7 @@ lvm(data, lambda, latent = c("cov", "chol", "prec",
                    penalty_alpha = 1, penalize_matrices,
                    rho_zeta = "full", SD_zeta = "full",
                    rho_epsilon = "zero", SD_epsilon = "diag",
-                   sampling_weights)
+                   sampling_weights, \dots)
 
 lnm(\dots)
 rnm(\dots)
@@ -114,10 +114,7 @@ Character vector of variable names to treat as ordinal, or \code{TRUE} to treat 
 An optional character vector with names of the latent variables.
 }
   \item{groups}{
-Deprecated. Use \code{groupvar} instead. An optional string indicating the name of the group variable in \code{data}.
-}
-  \item{groupvar}{
-An optional string indicating the name of the group variable in \code{data}. Replaces the deprecated \code{groups} argument; if both are supplied, \code{groupvar} takes precedence with a warning.
+An optional string indicating the name of the group variable in \code{data}.
 }
   \item{covs}{
 A sample variance--covariance matrix, or a list/array of such matrices for multiple groups. Make sure \code{covtype} argument is set correctly to the type of covariances used.
@@ -203,7 +200,7 @@ Only used when \code{residual = "cor"}. Either \code{"full"} or \code{"zero"}, o
 Only used when \code{residual = "cor"}. Either \code{"full"} or \code{"diag"}, or a matrix of the dimensions node x node with 0 encoding a fixed to zero element, 1 encoding a free to estimate element, and higher integers encoding equality constraints. Encodes the diagonal matrix of residual standard deviations. For multiple groups, this argument can be a list or array with each element/slice encoding such a matrix.
 }
 \item{\dots}{
-Arguments sent to \code{lvm}
+Arguments sent to \code{lvm}. Not used in \code{lvm} itself.
 }
 }
 \details{

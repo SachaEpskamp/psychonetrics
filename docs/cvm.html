@@ -306,7 +306,7 @@ res$models[["4"]]    # the model of another step, here with four clusters</code>
       <li><code>cluster = "latent"</code> searches for latent variables instead of composites, using the <a href="lvm.html">lvm family</a>. All clusters in a search are of the same kind. For a cluster of two variables the two give the same fit; they differ from three variables on.</li>
       <li><code>type = "ggm"</code> returns network models: <code>cnm</code> models for composites and latent network models for latent variables.</li>
       <li><code>criterion</code> sets the fit measure that is minimized (for example <code>"aic"</code> or <code>"ebic.5"</code>), and <code>nCores</code> estimates the candidate models of a step in parallel.</li>
-      <li>Arguments on the data and the estimator (such as <code>groupvar</code>, <code>covs</code> and <code>nobs</code>, or <code>sumscores = TRUE</code> for sum scores) are passed on to <code>cvm()</code> or <code>lvm()</code>.</li>
+      <li>Arguments on the data and the estimator (such as <code>groups</code>, <code>covs</code> and <code>nobs</code>, or <code>sumscores = TRUE</code> for sum scores) are passed on to <code>cvm()</code> or <code>lvm()</code>.</li>
     </ul>
     <div class="note">
       <strong>Keep in mind:</strong> the search is greedy. A combination is never undone, and a cluster of three or more variables can only be found by first combining two of its variables. The number of candidate models grows quickly with the number of variables (28 in the first step for 8 variables, 190 for 20), so the search can take long for many variables.

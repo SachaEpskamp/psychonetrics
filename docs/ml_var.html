@@ -144,7 +144,7 @@
       <li><strong><code>vars</code></strong>: character vector of variable names.</li>
       <li><strong><code>dayvar</code></strong>: assessment-day column; ensures the first measurement of a day is not regressed on the last measurement of the previous day.</li>
       <li><strong><code>beepvar</code></strong>: beep-number column; non-consecutive beeps are not linked by a lag-1 regression.</li>
-      <li><strong><code>groupvar</code></strong>: optional grouping variable for multi-group analysis (with <code>equal</code> constraints across groups).</li>
+      <li><strong><code>groups</code></strong>: optional grouping variable for multi-group analysis (with <code>equal</code> constraints across groups).</li>
     </ul>
     <p>
       Under <code>estimator = "ML"</code>, incomplete lag pairs (rows with any missing value among the current and lagged variables) are currently dropped with a warning (complete-pairs analysis); under <code>estimator = "FIML"</code>, missing data are handled by full-information ML.
