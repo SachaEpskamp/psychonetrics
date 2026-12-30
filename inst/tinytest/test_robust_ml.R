@@ -140,7 +140,7 @@ if (at_home()) {
   expect_true(se_reldiff(fitP, fitL) < tol_se)
   expect_equal(as.numeric(lavaan::fitMeasures(fitL, "chisq.scaled")),
                fitP@fitmeasures$chisq.scaled, tolerance = 1e-2)
-  expect_equal(fitL@test$scaled.shifted$shift.parameter,
+  expect_equal(lavaan::lavInspect(fitL, "test")$scaled.shifted$shift.parameter,
                fitP@fitmeasures$chisq.shift.parameters, tolerance = 1e-2)
 
   ## ---- MLMVS single group (mean-and-variance adjusted; fractional df) ----
